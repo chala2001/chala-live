@@ -37,11 +37,11 @@ export const profile = {
 export const about = {
   paragraphs: [
     "Final-year Computer Engineering undergraduate at Peradeniya, First Class with a 3.971 GPA, and an SRE intern at WSO2.",
-    "I write the service, containerise it, stand up the infrastructure and keep it healthy in production. Lately that means AI systems that take real work off the team, plus seven pull requests merged upstream.",
+    "I write the service, containerise it, stand up the infrastructure and keep it healthy in production. Lately that means AI systems that take real work off the team, plus six pull requests merged upstream.",
   ],
   stats: [
     { value: '3.971', label: 'GPA / 4.00' },
-    { value: '7', label: 'Open-source PRs merged' },
+    { value: '6', label: 'Open-source PRs merged' },
     { value: '20+', label: 'Public Projects' },
     { value: '15+', label: 'Certifications' },
   ],
@@ -163,20 +163,6 @@ export const openSource = [
       'Earlier: SPDX license identifiers across all three build scripts, and a fix for the broken docs build.',
     ],
     tags: ['Python', 'Kubernetes', 'Leader Election', 'TCP Keepalive', 'CNCF'],
-  },
-  {
-    name: 'Apache Camel',
-    org: 'Apache Software Foundation',
-    stars: '6.3k stars',
-    badge: '1 PR merged',
-    url: 'https://github.com/apache/camel',
-    prs: [{ id: 'CAMEL-24409', url: 'https://github.com/apache/camel/pull/26024' }],
-    highlights: [
-      'Binary uploads came back corrupted whenever REST client request validation was on.',
-      'The validator round-tripped the body through a String, and non-UTF-8 bytes did not survive it.',
-      'Removed the write-back, fixed the corruption, added a regression test.',
-    ],
-    tags: ['Java', 'REST DSL', 'Apache Camel', 'Bug Fix'],
   },
   {
     name: 'sktime',
