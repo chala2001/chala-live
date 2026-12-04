@@ -1,57 +1,42 @@
+import Section from './Section.jsx'
 import Reveal from './Reveal.jsx'
-import { experience } from '../data/profile.js'
+import { experience, education } from '../data/profile.js'
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section--alt">
-      <div className="container">
-        <Reveal>
-          <span className="section-label">// 02. experience</span>
-          <h2 className="section-title">Where I've been building.</h2>
-          <p className="section-intro">
-            Production work, not coursework.
-          </p>
-        </Reveal>
-
-        <div className="exp__timeline">
-          {experience.map((job, i) => (
-            <Reveal key={job.company + job.role} delay={0.05 * i} className="exp__item">
-              <span className="exp__node" aria-hidden />
-              <div className="exp__card">
-                <div className="exp__head">
-                  <div>
-                    <h3 className="exp__role">{job.role}</h3>
-                    <div className="exp__company">
-                      <span className="exp__at prompt">@</span> {job.company}
-                      <span className="exp__type chip">{job.type}</span>
-                    </div>
-                  </div>
-                  <div className="exp__meta">
-                    <span className="exp__period">{job.period}</span>
-                    {job.location && <span className="exp__location">{job.location}</span>}
-                  </div>
-                </div>
-
-                <p className="exp__summary">{job.summary}</p>
-
-                <ul className="exp__list">
-                  {job.highlights.map((h, j) => (
-                    <li key={j}>
-                      <span className="exp__bullet">▹</span> {h}
-                    </li>
+    <Section id="work" index="01" title="Work">
+      <ol className="rows">
+        {experience.map((job, i) => (
+          <Reveal as="li" key={job.company} className="row" delay={i * 0.05}>
+            <span className="row__meta">{job.period}</span>
+            <div className="row__body">
+              <h3 className="row__title">
+                {job.role}
+                <span className="row__at"> · {job.company}</span>
+                {job.current && <span className="tag tag--live">Current</span>}
+              </h3>
+              {job.formerly && <p className="row__note">Formerly {job.formerly}</p>}
+              {job.points && (
+                <ul className="row__points">
+                  {job.points.map((p) => (
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
-
-                <div className="exp__stack">
-                  {job.stack.map((s) => (
-                    <span className="chip" key={s}>{s}</span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
+              )}
+            </div>
+          </Reveal>
+        ))}
+        <Reveal as="li" className="row">
+          <span className="row__meta">{education.period}</span>
+          <div className="row__body">
+            <h3 className="row__title">
+              {education.degree}
+              <span className="row__at"> · {education.school}</span>
+            </h3>
+            <p className="row__note">{education.detail}</p>
+          </div>
+        </Reveal>
+      </ol>
+    </Section>
   )
 }

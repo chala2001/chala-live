@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-scroll'
-import { motion, AnimatePresence } from 'framer-motion'
+import { navLinks, profile } from '../data/profile.js'
 import { useTheme } from '../context/ThemeContext.jsx'
-import { profile, navLinks } from '../data/profile.js'
 import { SunIcon, MoonIcon } from './Icons.jsx'
 
 export default function Navbar() {
@@ -17,106 +15,40 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Lock body scroll when the mobile menu is open.
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => (document.body.style.overflow = '')
-  }, [open])
-
   return (
-    <motion.header
-      className={`nav ${scrolled ? 'nav--scrolled' : ''}`}
-      initial={{ y: -70, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''}`}>
       <div className="container nav__inner">
-        <Link to="home" smooth duration={500} className="nav__brand" tabIndex={0}>
-          <span className="nav__brand-bracket">[</span>
-          <span className="nav__brand-name">{profile.name.split(' ')[0].toLowerCase()}</span>
-          <span className="nav__brand-cursor">_</span>
-          <span className="nav__brand-bracket">]</span>
-        </Link>
+        <a href="#top" className="nav__mark" aria-label="Back to top" onClick={() => setOpen(false)}>
+          {profile.initials}
+        </a>
 
-        <nav className="nav__links" aria-label="Primary">
-          {navLinks.map((l, i) => (
-            <Link
-              key={l.id}
-              to={l.id}
-              smooth
-              spy
-              offset={-72}
-              duration={500}
-              activeClass="nav__link--active"
-              className="nav__link"
-            >
-              <span className="nav__link-idx">0{i + 1}.</span> {l.label}
-            </Link>
+        <nav className="nav__links" aria-label="Sections">
+          {navLinks.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
           ))}
         </nav>
 
-        <div className="nav__right">
+        <div className="nav__tools">
           <button
-            className="nav__theme"
+            className="icon-btn"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ rotate: -40, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 40, opacity: 0 }}
-                transition={{ duration: 0.25 }}
-                style={{ display: 'flex' }}
-              >
-                {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-              </motion.span>
-            </AnimatePresence>
+            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-
-          <a href={profile.socials.github} target="_blank" rel="noreferrer" className="btn btn-ghost nav__cta">
-            GitHub
-          </a>
-
           <button
-            className={`nav__burger ${open ? 'is-open' : ''}`}
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            className="icon-btn nav__burger"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
             aria-expanded={open}
           >
-            <span /><span /><span />
+            <span />
+            <span />
           </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            className="nav__mobile"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            aria-label="Mobile"
-          >
-            {navLinks.map((l, i) => (
-              <Link
-                key={l.id}
-                to={l.id}
-                smooth
-                offset={-60}
-                duration={500}
-                className="nav__mobile-link"
-                onClick={() => setOpen(false)}
-              >
-                <span className="nav__link-idx">0{i + 1}.</span> {l.label}
-              </Link>
-            ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   )
 }

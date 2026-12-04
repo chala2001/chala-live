@@ -399,6 +399,4 @@ Vercel rebuilds and your live site updates in ~1 minute. That's it.
 
 ---
 
-**Next:** once deployed, see **[UPDATING-CONTENT.md](UPDATING-CONTENT.md)** for how
-to change your portfolio's content over time, and
-**[HOW-IT-WORKS.md](HOW-IT-WORKS.md)** to understand how the code fits together.
+**Next:** see **[UPDATING-CONTENT.md](UPDATING-CONTENT.md)** for where each piece of content lives.

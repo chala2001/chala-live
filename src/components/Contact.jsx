@@ -1,34 +1,20 @@
 import Reveal from './Reveal.jsx'
 import { profile } from '../data/profile.js'
-import { GitHubIcon, LinkedInIcon, MediumIcon, MailIcon, ArrowIcon } from './Icons.jsx'
+import { ArrowIcon } from './Icons.jsx'
 
 export default function Contact() {
   return (
     <section id="contact" className="section contact">
-      <div className="container contact__inner">
+      <div className="container">
         <Reveal>
-          <span className="section-label">// 07. contact</span>
-          <h2 className="section-title contact__title">Let's build something.</h2>
-          <p className="contact__text">
-            Looking for <strong>Software Engineering, DevOps &amp; SRE</strong> roles. If you
-            have one, or just want to talk infrastructure and AI agents, my inbox is open.
-          </p>
-
-          <a href={profile.socials.email} className="btn btn-primary contact__cta">
-            <MailIcon width="18" height="18" /> {profile.email}
+          <span className="section__index">06</span>
+          <h2 className="contact__title">
+            Say <em>hello.</em>
+          </h2>
+          <p className="contact__text">For infrastructure, open source, or something I wrote.</p>
+          <a className="contact__mail" href={`mailto:${profile.email}`}>
+            {profile.email} <ArrowIcon />
           </a>
-
-          <div className="contact__socials">
-            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="contact__social">
-              <GitHubIcon /> <span>GitHub</span> <ArrowIcon />
-            </a>
-            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="contact__social">
-              <LinkedInIcon /> <span>LinkedIn</span> <ArrowIcon />
-            </a>
-            <a href={profile.socials.medium} target="_blank" rel="noreferrer" className="contact__social">
-              <MediumIcon /> <span>Medium</span> <ArrowIcon />
-            </a>
-          </div>
         </Reveal>
       </div>
     </section>
