@@ -2,6 +2,8 @@ import { navLinks, profile } from '../data/profile.js'
 import { scrollToId } from '../lib/motion.js'
 import { openPalette } from './CommandPalette.jsx'
 
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+
 export default function Nav() {
   return (
     <header className="nav">
@@ -17,7 +19,7 @@ export default function Nav() {
       </nav>
       <button className="nav__cmd" onClick={openPalette} aria-label="Open command palette">
         <span>Search</span>
-        <kbd>Ctrl K</kbd>
+        <kbd>{isMac ? '⌘ K' : 'Ctrl K'}</kbd>
       </button>
     </header>
   )
