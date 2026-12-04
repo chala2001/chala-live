@@ -26,6 +26,12 @@ export const profile = {
 }
 
 // ── The "now" card in the hero ───────────────────────────────
+export const chips = [
+  { icon: 'dot', text: 'Now at Sysco LABS' },
+  { icon: 'helm', text: 'Kubernetes contributor' },
+  { icon: 'pen', text: 'Writes on Medium' },
+]
+
 export const now = [
   { k: 'Role', v: 'DevOps Engineer, Sysco LABS' },
   { k: 'Upstream', v: 'Kubernetes · Podman' },
@@ -63,39 +69,50 @@ export const experience = [
 ]
 
 // ── Open source (upstream) ────────────────────────────────────
-// status: 'merged' | 'review'
+// Each PR is drawn as a branch that merges back into upstream, oldest first.
+// status: 'merged' (default) | 'review'
 export const openSource = [
   {
     repo: 'kubernetes-client/python',
-    project: 'Kubernetes',
     stars: '7.7k',
-    note: 'Leader election (Lease lock, transition records), OIDC partial-chain CAs, TCP keepalive, a Duration type, and the docs build.',
-    prs: [2690, 2770, 2800, 2693, 2703, 2784, 2775, 2689, 2688, 2687],
-    status: 'merged',
+    note: 'Leader election, OIDC, keepalive, typing and docs for the official Python client.',
+    prs: [
+      { n: 2687, title: 'Use an SPDX license identifier in package metadata', date: 'Aug 2026' },
+      { n: 2688, title: 'Use setuptools license_expression for license metadata', date: 'Aug 2026' },
+      { n: 2689, title: 'Fix the broken docs tox environment', date: 'Aug 2026' },
+      { n: 2690, title: 'Add LeaseLock for leader election', date: 'Aug 2026' },
+      { n: 2693, title: 'Add an opt-in TCP keepalive option to the sync client', date: 'Aug 2026' },
+      { n: 2703, title: 'Support sendInitialEvents in the dynamic client watch', date: 'Sep 2026' },
+      { n: 2770, title: 'Record leader transitions in leader election', date: 'Nov 2026' },
+      { n: 2775, title: 'Switch the docs to MyST', date: 'Nov 2026' },
+      { n: 2784, title: 'Add a pydantic Duration type', date: 'Nov 2026' },
+      { n: 2800, title: 'Allow a partial-chain IdP CA in OIDC token refresh', date: 'Nov 2026' },
+    ],
   },
   {
     repo: 'podman-container-tools/podman',
-    project: 'Podman',
     stars: '33k',
-    note: 'Platform-aware image inspect in the Docker-compatible API, and a rootless cgroup check moved to where it belongs.',
-    prs: [30335, 30305],
-    status: 'merged',
+    note: 'Container engine. Compat API and rootless fixes.',
+    prs: [
+      { n: 30305, title: 'Move the cgroup check to SetupRootless', date: 'Nov 2026' },
+      { n: 30335, title: 'Support platform in compat image inspect', date: 'Nov 2026' },
+    ],
   },
   {
     repo: 'kubernetes/kubernetes',
-    project: 'Kubernetes',
     stars: '129k',
-    note: 'Declarative validation for ResourceSlice immutable fields (DRA).',
-    prs: [142126],
-    status: 'review',
+    note: 'Declarative validation for Dynamic Resource Allocation.',
+    prs: [
+      { n: 142126, title: 'Migrate ResourceSlice immutable fields to declarative validation', date: 'Sep 2026', status: 'review' },
+    ],
   },
   {
     repo: 'sktime/sktime',
-    project: 'sktime',
     stars: '10k',
-    note: 'Extension template documentation.',
-    prs: [10908],
-    status: 'merged',
+    note: 'Time-series ML toolkit. Extension template docs.',
+    prs: [
+      { n: 10908, title: 'Document the randomness and random_state tags in extension templates', date: 'Aug 2026' },
+    ],
   },
 ]
 
@@ -138,6 +155,7 @@ export const projects = [
   {
     name: 'Compliance Evidence Portal',
     kind: 'Choreo Labs · Open source',
+    size: 'lg',
     description: 'Collects audit evidence from cloud consoles automatically. Running in production.',
     tags: ['Python', 'FastAPI', 'React', 'OAuth 2.0'],
     repo: 'https://github.com/wso2-open-operations/grc-tools',
@@ -152,6 +170,7 @@ export const projects = [
   {
     name: 'CloudCare on EKS',
     kind: 'Kubernetes',
+    size: 'lg',
     description: 'Four Helm-packaged services with Prometheus, Grafana and Loki. Scale-up from five minutes to thirty seconds.',
     tags: ['EKS', 'Helm', 'Prometheus'],
     repo: 'https://github.com/chala2001/cloud-care-k8s',

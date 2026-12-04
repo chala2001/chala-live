@@ -17,10 +17,14 @@ export default function Writing() {
     >
       <ul className="posts">
         {writing.map((p, i) => (
-          <Reveal as="li" key={p.url} delay={i * 0.04}>
+          <Reveal as="li" key={p.url} delay={i * 0.05}>
             <a className="post" href={p.url} target="_blank" rel="noreferrer">
+              <span className="post__num">{String(i + 1).padStart(2, '0')}</span>
               <span className="post__title">{p.title}</span>
               <span className="post__date">{p.date}</span>
+              <span className="post__go" aria-hidden>
+                <ArrowIcon />
+              </span>
             </a>
           </Reveal>
         ))}

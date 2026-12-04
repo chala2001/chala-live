@@ -5,7 +5,7 @@ Everything on the site comes from [`src/data/profile.js`](src/data/profile.js). 
 | On the site | In `profile.js` |
 |---|---|
 | Name, title, company, one-line intro, location, links | `profile` |
-| The "Now" card beside your name | `now` |
+| Floating badges around your photo | `chips` |
 | 01 Work (jobs, then your degree) | `experience`, `education` |
 | 02 Open source | `openSource` |
 | 03 Writing | `writing` |
@@ -21,17 +21,17 @@ Everything on the site comes from [`src/data/profile.js`](src/data/profile.js). 
 { role: 'DevOps Engineer', company: 'Sysco LABS', period: 'Nov 2026 — Present', location: 'Colombo', current: true },
 ```
 
-**New merged PR.** Add the number to that repo's `prs` list. For a new repo, add a row:
+**New merged PR.** Add it to the end of that repo's `prs` list (oldest first). It appears as a new branch on the git graph:
 
 ```js
-{ repo: 'org/name', project: 'Name', stars: '12k', note: 'One line on what you changed.', prs: [1234], status: 'merged' },
+{ n: 2812, title: 'What the PR does, in a few words', date: 'Dec 2026' },
 ```
 
-Use `status: 'review'` for a PR that is still open. Its tags show dashed, marked "in review".
+For a PR still open, add `status: 'review'`. It is drawn as a dashed branch that has not merged yet. When it merges, delete that field. For a new repo, add a whole entry with `repo`, `stars`, `note` and `prs`.
 
 **New article.** Add it to the top of `writing` and drop the last one. Six is enough. The "All on Medium" link covers the rest.
 
-**New project.** Add to `projects`. Keep the description to one sentence and three or four tags.
+**New project.** Add to `projects`. Keep the description to one sentence and three or four tags. `size: 'lg'` makes it one of the two wide cards on the top row.
 
 ## Other files
 
@@ -39,3 +39,4 @@ Use `status: 'review'` for a PR that is still open. Its tags show dashed, marked
 - Photo: uses your GitHub avatar (`profile.photo`). Point it at a file in `public/` to change it.
 - Colours: the `--accent` and other tokens at the top of `src/index.css`, one set for each theme.
 - Page title and social preview text: `index.html`.
+- Search palette (Ctrl K / ⌘K): built from `navLinks`, `writing` and `openSource` automatically.

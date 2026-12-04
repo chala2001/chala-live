@@ -32,5 +32,6 @@ src/
   App.css               layout and component styles
   context/ThemeContext  light/dark toggle
   components/           Navbar, Hero, Experience, OpenSource, Writing,
-                        Projects, Toolkit, Contact, Footer, Section, Reveal
+                        Projects, Toolkit, Contact, Footer, Section, Reveal,
+                        CommandPalette (Ctrl K), Effects (spotlight, progress, toast)
 ```
