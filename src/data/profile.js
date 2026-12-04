@@ -9,7 +9,7 @@ export const profile = {
   title: 'DevOps Engineer',
   company: 'Sysco LABS',
   intro:
-    'I build and run the platforms software ships on, contribute upstream to Kubernetes and Podman, and write about how infrastructure works from the inside.',
+    'I write software and build the platforms it runs on. I contribute upstream to Kubernetes and Podman, and write about how it all works from the inside.',
   location: 'Colombo, Sri Lanka',
   timeZone: 'Asia/Colombo',
   email: 'chalakasamith@gmail.com',
@@ -21,23 +21,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/chalaka-perera-a280b9324',
     medium: 'https://medium.com/@chalakasamith',
   },
-  certificationsUrl:
-    'https://www.linkedin.com/in/chalaka-perera-a280b9324/details/certifications/',
 }
-
-// ── The "now" card in the hero ───────────────────────────────
-export const chips = [
-  { icon: 'dot', text: 'Now at Sysco LABS' },
-  { icon: 'helm', text: 'Kubernetes contributor' },
-  { icon: 'pen', text: 'Writes on Medium' },
-]
-
-export const now = [
-  { k: 'Role', v: 'DevOps Engineer, Sysco LABS' },
-  { k: 'Upstream', v: 'Kubernetes · Podman' },
-  { k: 'Writing', v: 'Infrastructure, from the inside' },
-  { k: 'Degree', v: 'BSc Eng, First Class' },
-]
 
 // ── Experience ────────────────────────────────────────────────
 export const experience = [
@@ -203,25 +187,17 @@ export const toolkit = [
   { group: 'Cloud', items: ['AWS', 'Azure', 'Choreo', 'Terraform', 'Ansible'] },
   { group: 'Containers', items: ['Kubernetes', 'Helm', 'Docker', 'Podman', 'NGINX'] },
   { group: 'Delivery', items: ['GitHub Actions', 'Jenkins', 'OIDC', 'Prometheus', 'Grafana', 'Loki'] },
+  { group: 'Build', items: ['FastAPI', 'Spring Boot', 'React', 'PostgreSQL', 'Redis'] },
   { group: 'Code', items: ['Python', 'Go', 'Java', 'TypeScript', 'Bash', 'SQL'] },
 ]
 
-// ── Education & certifications ────────────────────────────────
+// ── Education ────────────────────────────────
 export const education = {
   degree: 'BSc Eng (Hons) Computer Engineering',
   school: 'University of Peradeniya',
   period: '2022 — 2026',
   detail: 'First Class · GPA 3.97',
 }
-
-export const certifications = [
-  { name: 'Terraform', issuer: 'TestDome · top 10%' },
-  { name: 'Introduction to Kubernetes', issuer: 'The Linux Foundation' },
-  { name: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services' },
-  { name: 'GitHub Actions for CI/CD', issuer: 'LinkedIn' },
-  { name: 'Learning Ansible', issuer: 'LinkedIn' },
-  { name: 'Getting Started with Jenkins', issuer: 'Simplilearn' },
-]
 
 // ── Nav ───────────────────────────────────────────────────────
 export const navLinks = [
@@ -231,7 +207,3 @@ export const navLinks = [
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ]
-
-// ── Story statement (pinned scroll chapter) ───────────────────
-export const statement =
-  'I build the platforms software ships on. I contribute upstream to Kubernetes and Podman. And I write about how infrastructure really works, from the inside.'

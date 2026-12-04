@@ -1,156 +1,149 @@
-import { useMemo, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { openSource, profile } from '../data/profile.js'
-import { useReduced } from '../lib/motion.js'
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { openSource } from '../data/profile.js'
+import { ease } from '../lib/motion.js'
 import Chapter from './Chapter.jsx'
 
-// Layout of the network, in a 1000 x 700 space.
-const ME = { x: 500, y: 350 }
-const REPO_POS = [
-  { x: 250, y: 350, ring: 175, from: 40, to: 320 },
-  { x: 790, y: 190, ring: 110, from: -80, to: -5 },
-  { x: 800, y: 470, ring: 90, from: 0, to: 0 },
-  { x: 560, y: 610, ring: 90, from: 0, to: 0 },
-]
-const rad = (d) => (d * Math.PI) / 180
+// Each pull request is drawn as a branch that leaves upstream and merges back.
+// The graph draws once when it scrolls into view; every commit is a button that
+// shows its details below (hover, focus or tap), so it behaves the same with a
+// mouse, a keyboard or a finger.
+const STEP = 84 // horizontal space per PR
+const PAD = 8
+const Y = 66 // upstream line
+const TOP = 34 // branch line
+const H = 80
 
-function build() {
-  const repos = []
-  const prs = []
-  openSource.forEach((r, i) => {
-    const pos = REPO_POS[i]
-    const node = { ...r, ...pos, i, short: r.repo.split('/')[1] }
-    repos.push(node)
-    r.prs.forEach((p, k) => {
-      const n = r.prs.length
-      const a = rad(n === 1 ? (i === 2 ? 20 : 15) : pos.from + ((pos.to - pos.from) * k) / (n - 1))
-      prs.push({
-        ...p,
-        repo: r.repo,
-        short: node.short,
-        ri: i,
-        x: pos.x + Math.cos(a) * pos.ring,
-        y: pos.y + Math.sin(a) * pos.ring,
-        status: p.status || 'merged',
-        key: `${r.repo}#${p.n}`,
-      })
-    })
-  })
-  return { repos, prs }
+function branch(x0, merged) {
+  const x1 = x0 + STEP - 12
+  const up = `M${x0} ${Y} C${x0 + 16} ${Y} ${x0 + 10} ${TOP} ${x0 + 26} ${TOP}`
+  return merged
+    ? `${up} L${x1 - 26} ${TOP} C${x1 - 10} ${TOP} ${x1 - 16} ${Y} ${x1} ${Y}`
+    : `${up} L${x0 + STEP + 8} ${TOP}`
 }
 
-const curve = (a, b) => {
-  const mx = (a.x + b.x) / 2
-  const my = (a.y + b.y) / 2
-  const dx = b.x - a.x
-  const dy = b.y - a.y
-  return `M${a.x},${a.y} Q${mx - dy * 0.12},${my + dx * 0.12} ${b.x},${b.y}`
-}
+function Repo({ r, index }) {
+  const [sel, setSel] = useState(r.prs.length - 1)
+  const graph = useRef(null)
+  // On narrow screens the graph scrolls sideways: start at the newest PR.
+  useEffect(() => {
+    const g = graph.current
+    if (g) g.scrollLeft = g.scrollWidth
+  }, [])
+  const pr = r.prs[sel]
+  const review = pr.status === 'review'
+  const hasReview = r.prs.some((p) => p.status === 'review')
+  const width = PAD * 2 + r.prs.length * STEP + (hasReview ? 24 : 0)
+  const [org, name] = r.repo.split('/')
+  const url = (p) => `https://github.com/${r.repo}/pull/${p.n}`
 
-function Edge({ d, progress, range, reduced, cls }) {
-  const len = useTransform(progress, range, [0, 1])
   return (
-    <motion.path d={d} className={cls} style={reduced ? undefined : { pathLength: len }} />
-  )
-}
+    <motion.li
+      className="oss"
+      initial="hide"
+      whileInView="show"
+      viewport={{ once: true, margin: '-80px 0px' }}
+      variants={{ hide: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease, delay: index * 0.06 } } }}
+    >
+      <div className="oss__head">
+        <a className="oss__repo" href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">
+          <span className="oss__org">{org}/</span>{name}
+        </a>
+        <span className="oss__stars">{r.stars} stars</span>
+        <p className="oss__note">{r.note}</p>
+      </div>
 
-function Node({ progress, range, reduced, children }) {
-  const o = useTransform(progress, range, [0, 1])
-  return <motion.g style={reduced ? undefined : { opacity: o }}>{children}</motion.g>
-}
-
-export default function OpenSource() {
-  const { repos, prs } = useMemo(build, [])
-  const [active, setActive] = useState(prs[3])
-  const reduced = useReduced()
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
-
-  const total = prs.length
-  return (
-    <Chapter id="opensource" num="02" label="Open source" title={['Built in', 'the open.']}>
-      <p className="lede">
-        Contributions to the projects the industry runs on. Each line is a pull request, drawn back into the repository it landed in.
-      </p>
-      <div className="net" ref={ref}>
-        <svg viewBox="0 0 1000 700" className="net__svg" role="group" aria-label="Network of upstream repositories and pull requests">
-          <defs>
-            <radialGradient id="meglow">
-              <stop offset="0" stopColor="#8fd6cf" stopOpacity="0.35" />
-              <stop offset="1" stopColor="#8fd6cf" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          {/* repo -> me */}
-          {repos.map((r, i) => (
-            <Edge key={'h' + i} d={curve(ME, r)} progress={scrollYProgress} range={[0.02 + i * 0.04, 0.2 + i * 0.04]} reduced={reduced} cls="net__spine" />
-          ))}
-          {/* pr -> repo */}
-          {prs.map((p, i) => {
-            const s = 0.2 + (i / total) * 0.6
-            const on = active.key === p.key
+      <div className="oss__graph" ref={graph}>
+        <svg width={width} height={H} viewBox={`0 0 ${width} ${H}`} role="group" aria-label={`Pull requests to ${r.repo}`}>
+          <motion.path
+            d={`M0 ${Y} H${width}`}
+            className="oss__main"
+            variants={{ hide: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 1.1, ease } } }}
+          />
+          {r.prs.map((p, i) => {
+            const x0 = PAD + i * STEP
+            const merged = p.status !== 'review'
+            const nx = merged ? x0 + STEP - 12 : x0 + STEP + 8
+            const ny = merged ? Y : TOP
+            const on = i === sel
+            const d = 0.3 + i * 0.06
             return (
-              <Edge key={p.key} d={curve(repos[p.ri], p)} progress={scrollYProgress} range={[s, s + 0.1]} reduced={reduced} cls={`net__edge${on ? ' is-on' : ''}${p.status === 'review' ? ' is-review' : ''}`} />
-            )
-          })}
-          <circle cx={ME.x} cy={ME.y} r="70" fill="url(#meglow)" />
-          <circle cx={ME.x} cy={ME.y} r="7" className="net__me" />
-          <text x={ME.x} y={ME.y + 30} className="net__label net__label--me" textAnchor="middle">{profile.name.split(' ')[0]}</text>
-
-          {repos.map((r, i) => (
-            <Node key={r.repo} progress={scrollYProgress} range={[0.02 + i * 0.04, 0.14 + i * 0.04]} reduced={reduced}>
-              <circle cx={r.x} cy={r.y} r={r.prs.length > 3 ? 11 : 8} className="net__repo" />
-              <text x={r.x + (r.i === 0 ? 24 : 0)} y={r.y + (r.i === 0 ? 2 : 30)} className="net__label" textAnchor={r.i === 0 ? 'start' : 'middle'}>
-                {r.short}
-              </text>
-              <text x={r.x + (r.i === 0 ? 24 : 0)} y={r.y + (r.i === 0 ? 24 : 50)} className="net__stars" textAnchor={r.i === 0 ? 'start' : 'middle'}>
-                {r.stars} stars
-              </text>
-            </Node>
-          ))}
-          {prs.map((p, i) => {
-            const s = 0.2 + (i / total) * 0.6
-            const on = active.key === p.key
-            return (
-              <Node key={p.key} progress={scrollYProgress} range={[s + 0.06, s + 0.12]} reduced={reduced}>
-                <a
-                  href={`https://github.com/${p.repo}/pull/${p.n}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${p.short} pull request ${p.n}: ${p.title}${p.status === 'review' ? ' (in review)' : ''}`}
-                  onMouseEnter={() => setActive(p)}
-                  onFocus={() => setActive(p)}
-                  onClick={(e) => { if (active.key !== p.key) { e.preventDefault(); setActive(p) } }}
-                  className="net__pr"
+              <g
+                key={p.n}
+                className={`oss__pr${on ? ' is-on' : ''}${merged ? '' : ' is-review'}`}
+                role="button"
+                tabIndex={0}
+                aria-pressed={on}
+                aria-label={`#${p.n}: ${p.title}${merged ? '' : ' (in review)'}`}
+                onMouseEnter={() => setSel(i)}
+                onFocus={() => setSel(i)}
+                onClick={() => setSel(i)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') window.open(url(p), '_blank', 'noopener')
+                }}
+              >
+                <rect x={x0} y="0" width={STEP} height={H} fill="transparent" />
+                <motion.path
+                  d={branch(x0, merged)}
+                  className="oss__branch"
+                  variants={{ hide: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.6, ease, delay: d } } }}
+                />
+                <motion.circle
+                  cx={nx}
+                  cy={ny}
+                  r="5"
+                  className="oss__node"
+                  variants={{ hide: { scale: 0 }, show: { scale: 1, transition: { type: 'spring', stiffness: 380, damping: 18, delay: d + 0.45 } } }}
+                />
+                {!merged && <circle cx={nx} cy={ny} r="5" className="oss__ping" />}
+                <motion.text
+                  x={x0 + (merged ? (STEP - 12) / 2 : STEP / 2 + 4)}
+                  y={TOP - 13}
+                  textAnchor="middle"
+                  className="oss__label"
+                  variants={{ hide: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.4, delay: d + 0.3 } } }}
                 >
-                  <circle cx={p.x} cy={p.y} r="26" fill="transparent" />
-                  <circle cx={p.x} cy={p.y} r={on ? 8 : 5} className={`net__dot${on ? ' is-on' : ''}${p.status === 'review' ? ' is-review' : ''}`} />
-                  {on && <circle cx={p.x} cy={p.y} r="16" className="net__ring" />}
-                </a>
-              </Node>
+                  #{p.n}
+                </motion.text>
+              </g>
             )
           })}
         </svg>
-
-        <div className="net__panel" aria-live="polite">
-          <p className="net__panel-meta">
-            {active.short} <i>·</i> #{active.n} <i>·</i> {active.date}
-            {active.status === 'review' && <b>In review</b>}
-          </p>
-          <p className="net__panel-title">{active.title}</p>
-          <a className="link" href={`https://github.com/${active.repo}/pull/${active.n}`} target="_blank" rel="noopener noreferrer">
-            View pull request <span aria-hidden>↗</span>
-          </a>
-        </div>
       </div>
 
-      <ul className="repos">
-        {repos.map((r) => (
-          <li key={r.repo}>
-            <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">
-              <span className="repos__name">{r.repo}</span>
-              <span className="repos__note">{r.note}</span>
+      <div className="oss__detail">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={pr.n}
+            className="oss__detail-in"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22 }}
+          >
+            <span className={`oss__state${review ? ' is-review' : ''}`}>{review ? 'In review' : 'Merged'}</span>
+            <span className="oss__num">#{pr.n}</span>
+            <span className="oss__title">{pr.title}</span>
+            <span className="oss__date">{pr.date}</span>
+            <a className="oss__go" href={url(pr)} target="_blank" rel="noopener noreferrer" aria-label={`Open pull request ${pr.n} on GitHub`}>
+              View <span aria-hidden>↗</span>
             </a>
-          </li>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </motion.li>
+  )
+}
+
+export default function OpenSource() {
+  return (
+    <Chapter id="opensource" num="02" label="Open source" title={['Built in', 'the open.']}>
+      <p className="lede">
+        Pull requests to the projects the industry runs on. Each branch merged back upstream. Hover or tap one to read it.
+      </p>
+      <ul className="oss-list">
+        {openSource.map((r, i) => (
+          <Repo key={r.repo} r={r} index={i} />
         ))}
       </ul>
     </Chapter>

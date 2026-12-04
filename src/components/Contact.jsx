@@ -17,9 +17,12 @@ export default function Contact() {
       <motion.div variants={wrap} initial="hide" whileInView="show" viewport={{ once: true, margin: '-100px 0px' }}>
         <motion.p className="kicker" variants={fade}><span>06</span> Contact</motion.p>
         <h2 className="contact__title">
-          <span className="mask"><motion.span variants={rise}>Let us talk</motion.span></span>
-          <span className="mask"><motion.span variants={rise}><em>infrastructure.</em></motion.span></span>
+          <span className="mask"><motion.span variants={rise}>Let's build</motion.span></span>
+          <span className="mask"><motion.span variants={rise}><em>something solid.</em></motion.span></span>
         </h2>
+        <motion.p className="contact__text" variants={fade}>
+          Software, the platforms it runs on, or the pipeline in between. My inbox is open.
+        </motion.p>
         <motion.div className="contact__row" variants={fade}>
           <a className="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
           <button className="link link--btn" onClick={copy}>Copy</button>

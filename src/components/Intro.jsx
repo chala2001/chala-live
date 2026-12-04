@@ -6,7 +6,7 @@ import { ease } from '../lib/motion.js'
 // A short title sequence (about 1.3s). Skipped entirely for reduced motion.
 export default function Intro({ onDone }) {
   const [show, setShow] = useState(
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('nointro')
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
   useEffect(() => {
     if (!show) { onDone(); return }

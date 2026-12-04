@@ -9,6 +9,13 @@
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
   --pad: clamp(1.25rem, 5vw, 5rem);
+  /* One type scale for the whole site */
+  --fs-hero: clamp(3.4rem, 7.4vw, 7rem);
+  --fs-h2: clamp(2.3rem, 4.4vw, 4rem);
+  --fs-h3: clamp(1.4rem, 2vw, 1.8rem);
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-meta: 0.8125rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }

@@ -5,7 +5,6 @@ import Aurora from './components/Aurora.jsx'
 import Intro from './components/Intro.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Statement from './components/Statement.jsx'
 import Work from './components/Work.jsx'
 import OpenSource from './components/OpenSource.jsx'
 import Writing from './components/Writing.jsx'
@@ -38,7 +37,6 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={ready} />
-        <Statement />
         <Work />
         <OpenSource />
         <Writing />
