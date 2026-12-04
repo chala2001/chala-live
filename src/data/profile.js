@@ -231,3 +231,7 @@ export const navLinks = [
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ]
+
+// ── Story statement (pinned scroll chapter) ───────────────────
+export const statement =
+  'I build the platforms software ships on. I contribute upstream to Kubernetes and Podman. And I write about how infrastructure really works, from the inside.'

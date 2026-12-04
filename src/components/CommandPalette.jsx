@@ -1,16 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { profile, writing, openSource, navLinks } from '../data/profile.js'
-import { useTheme } from '../context/ThemeContext.jsx'
 import { toast } from './Effects.jsx'
+import { scrollToId } from '../lib/motion.js'
 
 export const openPalette = () => window.dispatchEvent(new Event('palette:open'))
 
-const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+const go = scrollToId
 const visit = (url) => window.open(url, '_blank', 'noopener')
 
 export default function CommandPalette() {
-  const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const [sel, setSel] = useState(0)
@@ -25,7 +24,6 @@ export default function CommandPalette() {
           navigator.clipboard?.writeText(profile.email)
           toast('Email copied')
         } },
-      { group: 'Actions', label: `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`, run: toggleTheme },
       { group: 'Actions', label: 'Open résumé (PDF)', run: () => visit(profile.resume) },
       { group: 'Links', label: 'GitHub', hint: 'chala2001', run: () => visit(profile.socials.github) },
       { group: 'Links', label: 'LinkedIn', run: () => visit(profile.socials.linkedin) },
@@ -40,7 +38,7 @@ export default function CommandPalette() {
         }))
       ),
     ],
-    [theme, toggleTheme]
+    []
   )
 
   const filtered = useMemo(() => {
@@ -69,10 +67,10 @@ export default function CommandPalette() {
     if (open) {
       setQ('')
       setSel(0)
-      document.body.style.overflow = 'hidden'
+      window.__lenis?.stop(); document.body.style.overflow = 'hidden'
       setTimeout(() => inputRef.current?.focus(), 30)
     } else {
-      document.body.style.overflow = ''
+      window.__lenis?.start(); document.body.style.overflow = ''
     }
   }, [open])
 
@@ -122,7 +120,7 @@ export default function CommandPalette() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="palette__search">
-              <span className="palette__prompt">›</span>
+              <span className="palette__prompt" aria-hidden>/</span>
               <input
                 ref={inputRef}
                 value={q}

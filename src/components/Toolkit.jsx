@@ -1,54 +1,36 @@
-import Section from './Section.jsx'
-import Reveal from './Reveal.jsx'
+import { motion } from 'framer-motion'
 import { toolkit, certifications, profile } from '../data/profile.js'
-import { ArrowIcon } from './Icons.jsx'
+import { ease } from '../lib/motion.js'
+import Chapter from './Chapter.jsx'
 
-const all = toolkit.flatMap((t) => t.items)
-const half = Math.ceil(all.length / 2)
-const rows = [all.slice(0, half), all.slice(half)]
-
-function Marquee({ items, reverse }) {
-  // Two copies side by side; the track slides by exactly one copy and loops.
-  return (
-    <div className={`marquee ${reverse ? 'marquee--rev' : ''}`}>
-      <div className="marquee__track">
-        {[0, 1].map((copy) => (
-          <span className="marquee__set" key={copy} aria-hidden={copy === 1}>
-            {items.map((t) => (
-              <span key={t} className="marquee__item">
-                {t}
-                <span className="marquee__sep">✦</span>
-              </span>
-            ))}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
+const col = { hide: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } } }
 
 export default function Toolkit() {
   return (
-    <Section id="toolkit" index="05" title="Toolkit">
-      <Reveal className="marquees">
-        <Marquee items={rows[0]} />
-        <Marquee items={rows[1]} reverse />
-      </Reveal>
-
-      <Reveal className="certs" delay={0.08}>
-        <p className="certs__label">Certified in</p>
-        <ul className="certs__list">
+    <Chapter id="toolkit" num="05" label="Toolkit" title={['The tools', 'I reach for.']}>
+      <motion.div
+        className="tools"
+        initial="hide"
+        whileInView="show"
+        viewport={{ once: true, margin: '-80px 0px' }}
+        transition={{ staggerChildren: 0.1 }}
+      >
+        {toolkit.map((g) => (
+          <motion.div key={g.group} variants={col}>
+            <h3 className="tools__group">{g.group}</h3>
+            <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          </motion.div>
+        ))}
+      </motion.div>
+      <motion.div className="certs" variants={col} initial="hide" whileInView="show" viewport={{ once: true, margin: '-80px 0px' }}>
+        <h3 className="tools__group">Certifications</h3>
+        <ul>
           {certifications.map((c) => (
-            <li key={c.name} className="cert">
-              <span className="cert__name">{c.name}</span>
-              <span className="cert__issuer">{c.issuer}</span>
-            </li>
+            <li key={c.name}><span>{c.name}</span><em>{c.issuer}</em></li>
           ))}
         </ul>
-        <a href={profile.certificationsUrl} target="_blank" rel="noreferrer" className="link-text">
-          All certifications <ArrowIcon />
-        </a>
-      </Reveal>
-    </Section>
+        <a className="link" href={profile.certificationsUrl} target="_blank" rel="noopener noreferrer">All certifications <span aria-hidden>↗</span></a>
+      </motion.div>
+    </Chapter>
   )
 }

@@ -1,137 +1,36 @@
-/* ── Tokens ─────────────────────────────────────────────────── */
 :root {
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --maxw: 1120px;
-  --pad: clamp(20px, 5vw, 40px);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Dark: warm ink */
-:root,
-[data-theme='dark'] {
-  --bg: #0f0e0c;
-  --bg-raise: #171513;
-  --ink: #ece6da;
-  --ink-2: #a8a092;
-  --ink-3: #6f685d;
-  --line: #2a2723;
-  --line-2: #3a362f;
-  --accent: #d8935a;
-  --accent-soft: rgba(216, 147, 90, 0.12);
-  --live: #7fbf8e;
-  --grain: 0.05;
+  --bg: #07080b;
+  --ink: #eceef3;
+  --ink-2: #a3a9b6;
+  --ink-3: #6b7280;
+  --line: rgba(190, 210, 235, 0.13);
+  --accent: #8fd6cf;
+  --display: 'Fraunces', 'Times New Roman', serif;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }
-
-/* Light: ivory paper */
-[data-theme='light'] {
-  --bg: #f5f1e9;
-  --bg-raise: #fbf9f4;
-  --ink: #1b1915;
-  --ink-2: #5a544a;
-  --ink-3: #8f887b;
-  --line: #e2dccf;
-  --line-2: #d3cbbb;
-  --accent: #a6531f;
-  --accent-soft: rgba(166, 83, 31, 0.09);
-  --live: #3c8a52;
-  --grain: 0.035;
-  color-scheme: light;
-}
-
-/* ── Base ───────────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 1.0625rem;
   line-height: 1.6;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+  overflow-x: clip;
 }
-
-/* Fine paper grain over everything */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: var(--grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-dl,
-dd {
-  margin: 0;
-}
-
-ul,
-ol {
-  padding: 0;
-  list-style: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+::selection { background: rgba(143, 214, 207, 0.28); }
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; border-radius: 2px; }

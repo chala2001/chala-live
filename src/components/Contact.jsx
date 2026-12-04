@@ -1,61 +1,40 @@
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { profile } from '../data/profile.js'
-import { ArrowIcon } from './Icons.jsx'
-import { Letters, toast } from './Effects.jsx'
+import { ease } from '../lib/motion.js'
+import { toast } from './Effects.jsx'
 
-// A button that leans toward the pointer.
-function Magnetic({ children, className, ...rest }) {
-  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 })
-  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 })
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    x.set((e.clientX - r.left - r.width / 2) * 0.3)
-    y.set((e.clientY - r.top - r.height / 2) * 0.4)
-  }
-  const reset = () => {
-    x.set(0)
-    y.set(0)
-  }
-  return (
-    <motion.a className={className} style={{ x, y }} onPointerMove={onMove} onPointerLeave={reset} {...rest}>
-      {children}
-    </motion.a>
-  )
-}
+const wrap = { hide: {}, show: { transition: { staggerChildren: 0.14 } } }
+const rise = { hide: { y: '110%' }, show: { y: 0, transition: { duration: 1.2, ease } } }
+const fade = { hide: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 1, ease } } }
 
 export default function Contact() {
   const copy = () => {
     navigator.clipboard?.writeText(profile.email)
     toast('Email copied')
   }
-
   return (
-    <section id="contact" className="section contact">
-      <div className="container">
-        <span className="section__index">06</span>
+    <section className="contact" id="contact">
+      <motion.div variants={wrap} initial="hide" whileInView="show" viewport={{ once: true, margin: '-100px 0px' }}>
+        <motion.p className="kicker" variants={fade}><span>06</span> Contact</motion.p>
         <h2 className="contact__title">
-          <Letters text="Say" inView />
-          <Letters text="hello." inView delay={0.15} className="contact__em" />
+          <span className="mask"><motion.span variants={rise}>Let us talk</motion.span></span>
+          <span className="mask"><motion.span variants={rise}><em>infrastructure.</em></motion.span></span>
         </h2>
-        <motion.div
-          className="contact__row"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="contact__text">For infrastructure, open source, or something I wrote.</p>
-          <div className="contact__actions">
-            <Magnetic className="btn-solid" href={`mailto:${profile.email}`}>
-              Write to me <ArrowIcon />
-            </Magnetic>
-            <button className="btn-ghost" onClick={copy}>
-              {profile.email}
-              <span className="btn-ghost__hint">copy</span>
-            </button>
-          </div>
+        <motion.div className="contact__row" variants={fade}>
+          <a className="contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button className="link link--btn" onClick={copy}>Copy</button>
         </motion.div>
-      </div>
+        <motion.ul className="contact__social" variants={fade}>
+          <li><a href={profile.socials.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden>↗</span></a></li>
+          <li><a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden>↗</span></a></li>
+          <li><a href={profile.socials.medium} target="_blank" rel="noopener noreferrer">Medium <span aria-hidden>↗</span></a></li>
+          <li><a href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden>↗</span></a></li>
+        </motion.ul>
+      </motion.div>
+      <footer className="footer">
+        <span>{profile.name}</span>
+        <span>Colombo, Sri Lanka</span>
+      </footer>
     </section>
   )
 }
